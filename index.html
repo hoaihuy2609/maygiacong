@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>May Gia Công</title>
   <meta name="description" content="Ghi chú số lượng và tính tiền từng công đoạn may gia công" />
-  <!-- PWA / mobile app feel -->
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -21,7 +20,7 @@
 
   <div class="app">
 
-    <!-- ── Header ── -->
+    <!-- Header -->
     <header class="header">
       <div class="header-left">
         <span class="header-icon">🧵</span>
@@ -30,36 +29,31 @@
           <p class="header-sub">Tính tiền theo công đoạn</p>
         </div>
       </div>
-      <!-- Save indicator -->
       <div class="save-indicator" id="saveIndicator">
         <span class="save-dot"></span>
         <span class="save-text">Đã lưu</span>
       </div>
     </header>
 
-    <!-- ── Summary bar (sticky top) ── -->
-    <div class="summary-sticky" id="summarySticky">
-      <div class="sum-item sum-item-center">
-        <span class="sum-label">💰 Tổng tiền</span>
-        <span class="sum-money" id="sumMoney">0 ₫</span>
-      </div>
+    <!-- Sticky total -->
+    <div class="summary-sticky">
+      <span class="sum-label">💰 Tổng tiền</span>
+      <span class="sum-money" id="sumMoney">0 ₫</span>
     </div>
 
-    <!-- ── Row list ── -->
-    <div class="row-list" id="rowList">
-      <!-- cards injected by JS -->
-    </div>
+    <!-- Day sections (rendered by JS) -->
+    <div class="days-container" id="daysContainer"></div>
 
-    <!-- ── Empty state ── -->
+    <!-- Empty state (today has no rows) -->
     <div class="empty" id="empty">
       <div class="empty-icon">✂️</div>
       <p>Chưa có công đoạn nào</p>
       <small>Nhấn nút bên dưới để thêm</small>
     </div>
 
-    <!-- ── FAB: Add row ── -->
+    <!-- FAB -->
     <button class="fab" id="btnAdd" aria-label="Thêm công đoạn">
-      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none">
         <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
       </svg>
       <span>Thêm công đoạn</span>
@@ -67,21 +61,7 @@
 
   </div>
 
-  <!-- Toast -->
   <div class="toast" id="toast"></div>
-
-  <!-- Confirm Modal -->
-  <div class="overlay" id="overlay">
-    <div class="modal">
-      <div class="modal-icon">🗑️</div>
-      <h3 id="mTitle">Xác nhận xoá</h3>
-      <p id="mDesc"></p>
-      <div class="modal-btns">
-        <button class="mbtn-cancel" id="mCancel">Huỷ</button>
-        <button class="mbtn-ok" id="mOk">Xoá</button>
-      </div>
-    </div>
-  </div>
 
   <script src="app.js"></script>
 </body>
