@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
 </head>
 <body>
 
@@ -29,9 +30,14 @@
           <p class="header-sub">Tính tiền theo công đoạn</p>
         </div>
       </div>
-      <div class="save-indicator" id="saveIndicator">
-        <span class="save-dot"></span>
-        <span class="save-text">Đã lưu</span>
+      <div class="header-right">
+        <div class="save-indicator" id="saveIndicator">
+          <span class="save-dot"></span>
+          <span class="save-text">Đã lưu</span>
+        </div>
+        <button class="btn-gear" id="btnGear" aria-label="Cài đặt">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
       </div>
     </header>
 
@@ -62,6 +68,37 @@
   </div>
 
   <div class="toast" id="toast"></div>
+
+  <!-- Settings bottom sheet -->
+  <div class="sheet-overlay" id="settingsOverlay">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <h3 class="sheet-title">Cài đặt</h3>
+      <button class="sheet-item" id="btnExportReset">
+        <span class="sheet-item-icon">📊</span>
+        <div class="sheet-item-text">
+          <span class="sheet-item-label">Xuất Excel &amp; Chốt kỳ</span>
+          <span class="sheet-item-desc">Tải file Excel rồi xoá sạch để bắt đầu kỳ mới</span>
+        </div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none;flex-shrink:0;color:#7c6f9c"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <button class="sheet-close" id="settingsClose">Đóng</button>
+    </div>
+  </div>
+
+  <!-- Confirm reset bottom sheet -->
+  <div class="sheet-overlay" id="confirmOverlay">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="confirm-icon">⚠️</div>
+      <h3 class="confirm-title">Xác nhận chốt kỳ?</h3>
+      <p class="confirm-desc">Toàn bộ dữ liệu sẽ bị <strong>xoá sạch</strong> sau khi bấm xác nhận.<br/>Hãy chắc file Excel đã được lưu vào máy trước!</p>
+      <div class="confirm-btns">
+        <button class="cbtn-cancel" id="confirmCancel">Huỷ</button>
+        <button class="cbtn-danger" id="confirmOk">Xác nhận xoá</button>
+      </div>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>

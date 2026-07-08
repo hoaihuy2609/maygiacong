@@ -409,34 +409,115 @@ function showToast(msg) {
   toastTmr = setTimeout(() => toastEl.classList.remove('show'), 2400);
 }
 
-// ══════════════════════════════════════════════
-//  FAB
-// ══════════════════════════════════════════════
 document.getElementById('btnAdd').addEventListener('click', addRow);
+
+// ══════════════════════════════════════════════
+//  Settings & Confirm sheets
+// ══════════════════════════════════════════════
+const settingsOverlay = document.getElementById('settingsOverlay');
+const confirmOverlay  = document.getElementById('confirmOverlay');
+
+const openSettings  = () => settingsOverlay.classList.add('show');
+const closeSettings = () => settingsOverlay.classList.remove('show');
+const openConfirm   = () => confirmOverlay.classList.add('show');
+const closeConfirm  = () => confirmOverlay.classList.remove('show');
+
+document.getElementById('btnGear').addEventListener('click', openSettings);
+document.getElementById('settingsClose').addEventListener('click', closeSettings);
+settingsOverlay.addEventListener('click', e => { if (e.target === settingsOverlay) closeSettings(); });
+
+document.getElementById('confirmCancel').addEventListener('click', closeConfirm);
+confirmOverlay.addEventListener('click', e => { if (e.target === confirmOverlay) closeConfirm(); });
+
+// ══════════════════════════════════════════════
+//  Export Excel (SheetJS)
+//  Dữ liệu lấy thẳng từ state `days` → 100% khớp màn hình
+// ══════════════════════════════════════════════
+document.getElementById('btnExportReset').addEventListener('click', () => {
+  closeSettings();
+  exportExcel();
+});
+
+function exportExcel() {
+  // Build worksheet rows
+  const wsData = [
+    ['STT', 'Ngày', 'Tên công đoạn', 'Số lượng', 'Đơn giá (đ)', 'Thành tiền (đ)']
+  ];
+
+  let stt = 1;
+  days.forEach(day => {
+    day.rows.forEach(row => {
+      const qty   = parseFloat(row.qty)   || 0;
+      const price = parseFloat(row.price) || 0;
+      wsData.push([
+        stt++,
+        formatDayTitle(day.date),
+        row.name || '',
+        qty,
+        price,
+        qty * price
+      ]);
+    });
+  });
+
+  // Dòng tổng
+  const grandTotal = days.reduce((s, day) => s + calcDayTotal(day), 0);
+  wsData.push(['', '', '', '', 'TỔNG CỘNG', grandTotal]);
+
+  // Tạo sheet
+  const ws = XLSX.utils.aoa_to_sheet(wsData);
+  ws['!cols'] = [
+    { wch: 5  },
+    { wch: 18 },
+    { wch: 28 },
+    { wch: 12 },
+    { wch: 14 },
+    { wch: 16 },
+  ];
+
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Cong Doan');
+
+  const dateStr = new Date().toLocaleDateString('vi-VN').replace(/\//g, '-');
+  XLSX.writeFile(wb, `MayGiaCong_${dateStr}.xlsx`);
+
+  // Mở confirm sau khi file đã tải
+  setTimeout(openConfirm, 500);
+}
+
+// ══════════════════════════════════════════════
+//  Reset về 0 (chốt kỳ)
+// ══════════════════════════════════════════════
+document.getElementById('confirmOk').addEventListener('click', async () => {
+  closeConfirm();
+  days = [];
+  expandedDates.clear();
+  ensureTodayEntry();
+  try { await idbSave({ days }); } catch(e) { console.error(e); }
+  renderAll();
+  updateSummary();
+  showToast('✅ Đã chốt kỳ – bắt đầu kỳ mới!');
+});
 
 // ══════════════════════════════════════════════
 //  Boot
 // ══════════════════════════════════════════════
 openDB().then(async () => {
   const saved = await idbLoad();
-
   if (saved) {
     if (saved.days) {
-      // Format mới: { days: [...] }
       days = saved.days;
     } else if (saved.rows) {
-      // Format cũ (migrate): gom vào ngày hôm nay
       days = [{ date: getToday(), rows: saved.rows, rowIdCounter: saved.rowIdCounter || saved.rows.length }];
     }
   }
-
-  ensureTodayEntry(); // Đảm bảo luôn có entry cho hôm nay
+  ensureTodayEntry();
   renderAll();
   updateSummary();
-
 }).catch(err => {
   console.error('IDB error:', err);
   ensureTodayEntry();
   renderAll();
   updateSummary();
 });
+
