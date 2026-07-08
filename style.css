@@ -270,6 +270,8 @@ body {
   background: rgba(248,113,113,0.25);
   transform: scale(0.93);
 }
+/* SVG bên trong không chặn touch event */
+.card-del svg { pointer-events: none; }
 
 /* Card bottom: qty + price + total */
 .card-bottom {

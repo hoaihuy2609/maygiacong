@@ -236,12 +236,8 @@ function renderRows() {
   rowListEl.querySelectorAll('.card-del').forEach(btn => {
     btn.addEventListener('click', () => {
       const id  = +btn.dataset.id;
-      const row = rows.find(r => r.id === id);
-      if (row?.name) {
-        openModal(`Xoá "<strong>${esc(row.name)}</strong>"?`, () => deleteRow(id));
-      } else {
-        deleteRow(id);
-      }
+      deleteRow(id);
+      showToast('🗑️ Đã xoá công đoạn');
     });
   });
 }
